@@ -10,6 +10,14 @@
   overflow: hidden;
   border-radius: 12px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
+}
+
+/* Tablet and smaller desktop */
+@media (max-width: 1024px) {
+  .chat-history {
+    width: 260px;
+  }
 }
 
 /* Mobile: slide-in overlay */
@@ -19,7 +27,9 @@
     left: -280px;
     top: 0;
     height: 100vh;
+    height: 100dvh;
     max-height: 100vh;
+    max-height: 100dvh;
     border-radius: 0;
     z-index: 200;
     box-shadow: 2px 0 15px rgba(0, 0, 0, 0.3);
@@ -31,10 +41,37 @@
   }
 }
 
+/* Small mobile devices */
 @media (max-width: 480px) {
+  .chat-history {
+    width: 280px;
+    left: -280px;
+  }
+  
+  .chat-history-header {
+    padding: 0.9rem 0.75rem 0.7rem 0.75rem;
+  }
+  
+  .chat-history-header h3 {
+    font-size: 1.1rem;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
   .chat-history {
     width: 260px;
     left: -260px;
+  }
+  
+  .chat-history-header h3 {
+    font-size: 1rem;
+  }
+  
+  .new-chat-button,
+  .close-history-button {
+    width: 32px;
+    height: 32px;
   }
 }
 
@@ -461,16 +498,58 @@
   background: rgba(255, 255, 255, 0.15);
 }
 
-/* Responsive */
+/* Additional responsive improvements */
 @media (max-width: 768px) {
+  .chat-history-item {
+    padding: 0.65rem;
+    margin-bottom: 0.4rem;
+  }
+  
+  .chat-title {
+    font-size: 0.88rem;
+  }
+  
+  .chat-preview {
+    font-size: 0.82rem;
+    padding: 5px 8px 10px 32px;
+  }
+  
+  .clear-all-button {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .chat-history-item {
+    padding: 0.6rem;
+  }
+  
+  .chat-title {
+    font-size: 0.85rem;
+  }
+  
+  .chat-preview {
+    font-size: 0.8rem;
+  }
+  
+  .search-input {
+    font-size: 0.82rem;
+  }
+}
+
+/* Landscape orientation */
+@media (max-width: 768px) and (orientation: landscape) {
   .chat-history {
-    width: 100%;
-    max-width: 280px;
-    position: absolute;
-    left: 0;
-    top: 0;
-    height: 100%;
-    z-index: 100;
-    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    width: 240px;
+    left: -240px;
+  }
+  
+  .chat-history-header {
+    padding: 0.75rem;
+  }
+  
+  .chat-history-item {
+    padding: 0.55rem;
   }
 }

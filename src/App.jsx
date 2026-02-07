@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import AIChat from './AIChat'
 import AuthPage from './AuthPage'
+import LandingPage from './LandingPage'
 import './App.css'
 import { auth } from './firebase'
 import { onAuthStateChanged, signOut } from 'firebase/auth'
@@ -8,6 +9,7 @@ import { onAuthStateChanged, signOut } from 'firebase/auth'
 function App() {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [showAuth, setShowAuth] = useState(false)
 
   // Check for existing authentication state on app load
   useEffect(() => {
@@ -19,6 +21,7 @@ function App() {
           uid: currentUser.uid,
           photoURL: currentUser.photoURL
         })
+        setShowAuth(false)
       } else {
         setUser(null)
       }
@@ -31,15 +34,25 @@ function App() {
 
   const handleAuthSuccess = (userData) => {
     setUser(userData)
+    setShowAuth(false)
   }
 
   const handleLogout = async () => {
     try {
       await signOut(auth)
       setUser(null)
+      setShowAuth(false)
     } catch (error) {
       console.error('Logout error:', error)
     }
+  }
+
+  const handleGetStarted = () => {
+    setShowAuth(true)
+  }
+
+  const handleBackToLanding = () => {
+    setShowAuth(false)
   }
 
   // Show loading state while checking authentication
@@ -64,8 +77,10 @@ function App() {
     <>
       {user ? (
         <AIChat user={user} onLogout={handleLogout} />
+      ) : showAuth ? (
+        <AuthPage onAuthSuccess={handleAuthSuccess} onBack={handleBackToLanding} />
       ) : (
-        <AuthPage onAuthSuccess={handleAuthSuccess} />
+        <LandingPage onGetStarted={handleGetStarted} />
       )}
     </>
   )

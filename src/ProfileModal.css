@@ -381,22 +381,150 @@
   color: #dc2626;
 }
 
-/* Responsive */
+/* Responsive Design */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .profile-modal {
+    width: 92%;
+    max-width: 480px;
+  }
+  
+  .profile-modal-header {
+    padding: 1.25rem;
+  }
+  
+  .profile-modal-header h2 {
+    font-size: 1.35rem;
+  }
+  
+  .profile-modal-content {
+    padding: 1.75rem;
+  }
+  
+  .profile-photo-large {
+    width: 110px;
+    height: 110px;
+    font-size: 2.75rem;
+  }
+}
+
+/* Mobile devices */
 @media (max-width: 480px) {
   .profile-modal {
     width: 95%;
-    max-height: 95vh;
+    max-height: 92vh;
+    border-radius: 16px;
+  }
+
+  .profile-modal-header {
+    padding: 1rem;
+    border-radius: 16px 16px 0 0;
+  }
+  
+  .profile-modal-header h2 {
+    font-size: 1.25rem;
   }
 
   .profile-modal-content {
     padding: 1.5rem;
   }
+  
+  .profile-photo-large {
+    width: 100px;
+    height: 100px;
+    font-size: 2.5rem;
+    border: 3px solid #f3f4f6;
+  }
+  
+  .photo-upload-button {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .profile-field-input {
+    padding: 0.8rem 0.9rem;
+    font-size: 0.95rem;
+  }
 
   .profile-stats {
     grid-template-columns: 1fr;
+    gap: 0.75rem;
   }
 
   .profile-actions {
     flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .profile-button {
+    padding: 0.8rem 1.25rem;
+    font-size: 0.95rem;
+  }
+  
+  .setting-item {
+    padding: 0.85rem;
+    flex-wrap: wrap;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 360px) {
+  .profile-modal {
+    width: 98%;
+    max-height: 95vh;
+  }
+  
+  .profile-modal-content {
+    padding: 1.25rem;
+  }
+  
+  .profile-photo-large {
+    width: 90px;
+    height: 90px;
+    font-size: 2.25rem;
+  }
+  
+  .profile-field-input {
+    padding: 0.75rem 0.85rem;
+    font-size: 0.9rem;
+  }
+  
+  .stat-value {
+    font-size: 1.35rem;
+  }
+  
+  .stat-label {
+    font-size: 0.8rem;
+  }
+  
+  .profile-button {
+    padding: 0.75rem 1rem;
+  }
+}
+
+/* Landscape orientation */
+@media (max-width: 768px) and (orientation: landscape) {
+  .profile-modal {
+    max-height: 85vh;
+    width: 85%;
+  }
+  
+  .profile-modal-content {
+    padding: 1.25rem;
+  }
+  
+  .profile-photo-section {
+    margin-bottom: 1.5rem;
+  }
+  
+  .profile-photo-large {
+    width: 90px;
+    height: 90px;
+    font-size: 2.25rem;
+  }
+  
+  .profile-stats {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

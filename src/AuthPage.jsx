@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Bot, Mail, Lock, User as UserIcon, AlertCircle, CheckCircle } from 'lucide-react';
+import { Bot, Mail, Lock, User as UserIcon, AlertCircle, CheckCircle, ArrowLeft } from 'lucide-react';
 import './Auth.css';
 import { auth, googleProvider, isFirebaseConfigured } from './firebase';
 import {
@@ -9,7 +9,7 @@ import {
   updateProfile
 } from 'firebase/auth';
 
-const AuthPage = ({ onAuthSuccess }) => {
+const AuthPage = ({ onAuthSuccess, onBack }) => {
   const [isLogin, setIsLogin] = useState(true);
   const [formData, setFormData] = useState({
     name: '',
@@ -181,14 +181,20 @@ const AuthPage = ({ onAuthSuccess }) => {
 
   return (
     <div className="auth-wrapper">
+      {onBack && (
+        <button className="back-to-landing" onClick={onBack}>
+          <ArrowLeft size={20} />
+          Back to Home
+        </button>
+      )}
       <div className="auth-container">
         {/* Header */}
         <div className="auth-header">
           <div className="auth-logo">
             <Bot size={40} color="white" />
           </div>
-          <h1>Welcome to Gemini Chat</h1>
-          <p>Your AI-powered conversation assistant</p>
+          <h1>Welcome to AI Assistant</h1>
+          <p>Your AI-powered conversation companion</p>
         </div>
 
         {/* Config Warning */}
@@ -243,56 +249,68 @@ const AuthPage = ({ onAuthSuccess }) => {
           {!isLogin && (
             <div className="form-group">
               <label className="form-label">Full Name</label>
-              <input
-                type="text"
-                name="name"
-                className="form-input"
-                placeholder="Enter your full name"
-                value={formData.name}
-                onChange={handleInputChange}
-                disabled={loading}
-              />
+              <div className="input-wrapper">
+                <UserIcon size={20} className="input-icon" />
+                <input
+                  type="text"
+                  name="name"
+                  className="form-input"
+                  placeholder="Enter your full name"
+                  value={formData.name}
+                  onChange={handleInputChange}
+                  disabled={loading}
+                />
+              </div>
             </div>
           )}
 
           <div className="form-group">
             <label className="form-label">Email Address</label>
-            <input
-              type="email"
-              name="email"
-              className="form-input"
-              placeholder="Enter your email"
-              value={formData.email}
-              onChange={handleInputChange}
-              disabled={loading}
-            />
+            <div className="input-wrapper">
+              <Mail size={20} className="input-icon" />
+              <input
+                type="email"
+                name="email"
+                className="form-input"
+                placeholder="Enter your email"
+                value={formData.email}
+                onChange={handleInputChange}
+                disabled={loading}
+              />
+            </div>
           </div>
 
           <div className="form-group">
             <label className="form-label">Password</label>
-            <input
-              type="password"
-              name="password"
-              className="form-input"
-              placeholder={isLogin ? "Enter your password" : "Create a password (min. 6 characters)"}
-              value={formData.password}
-              onChange={handleInputChange}
-              disabled={loading}
-            />
+            <div className="input-wrapper">
+              <Lock size={20} className="input-icon" />
+              <input
+                type="password"
+                name="password"
+                className="form-input"
+                placeholder={isLogin ? "Enter your password" : "Create a password (min. 6 characters)"}
+                value={formData.password}
+                onChange={handleInputChange}
+                disabled={loading}
+              />
+            </div>
           </div>
 
           {!isLogin && (
             <div className="form-group">
               <label className="form-label">Confirm Password</label>
-              <input
-                type="password"
-                name="confirmPassword"
-                className="form-input"
-                placeholder="Confirm your password"
-                value={formData.confirmPassword}
-                onChange={handleInputChange}
-                disabled={loading}
-              />
+              <div className="input-wrapper">
+                <Lock size={20} className="input-icon" />
+                <input
+                  type="password"
+                  name="confirmPassword"
+                  className="form-input"
+                  placeholder="Confirm your password"
+                  value={formData.confirmPassword}
+                  onChange={handleInputChange}
+                  disabled={loading}
+                />
+              </div>
             </div>
           )}
 
